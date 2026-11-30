@@ -25,23 +25,18 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Setup Gradle 9.2.1
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
 
-      - name: Build Fabric Mod
+      - name: Build Winter Client
         run: gradle clean build
-        working-directory: winter
 
-      - name: Verify JAR
-        run: |
-          test -f winter/build/libs/winterclient-1.0.0.jar
-
-      - name: Upload Mod
+      - name: Upload Winter Client JAR
         uses: actions/upload-artifact@v4
         with:
           name: Winter-Client-1.21.11
-          path: winter/build/libs/winterclient-1.0.0.jar
+          path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
